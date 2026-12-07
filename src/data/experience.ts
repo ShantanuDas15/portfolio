@@ -11,8 +11,8 @@ export const timeline = [
   },
   {
     when: 'Jan 2026 – Jun 2026',
-    title: 'Associate Software Engineer Trainee',
-    place: 'Sysfore Technologies, internship',
+    title: 'Associate Software Engineer Trainee (Internship)',
+    place: 'Sysfore Technologies, Bangalore',
     points: [
       'Built a partner lead and MDF request portal backend solo: 54 endpoints, 4 roles',
       'Entra ID JWT validation, per-partner row isolation, 15-table PostgreSQL schema',
