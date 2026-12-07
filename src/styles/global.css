@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+/* Colour tokens: dark is the default theme */
+:root {
+  --bg: #0b0d10;
+  --surface: #12161c;
+  --surface-2: #1a2028;
+  --line: #262e39;
+  --text: #e8ebef;
+  --muted: #9da8b7;
+  --accent: #5eead4;
+  --on-accent: #04231f;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f6f7f6;
+  --surface: #ffffff;
+  --surface-2: #eceeee;
+  --line: #d9dedd;
+  --text: #12161a;
+  --muted: #4e5966;
+  --accent: #0f766e;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-head: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --breakpoint-nav: 760px;
+  --breakpoint-wide: 960px;
+}
+
+/* `js:` applies only when scripts run, so nothing is hidden without them */
+@custom-variant js (&:where(.js *));
+@custom-variant light (&:where([data-theme='light'] *));
+
+/* Page column */
+@utility wrap {
+  width: min(1120px, 100% - 2 * clamp(20px, 5vw, 48px));
+  margin-inline: auto;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* keeps anchors clear of the sticky header */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-head);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Targets focused by in-page links need no ring */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}

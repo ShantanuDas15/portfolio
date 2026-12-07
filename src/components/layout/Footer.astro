@@ -1,0 +1,13 @@
+---
+const year = new Date().getFullYear();
+const top = Astro.url.pathname === '/' ? '#top' : '/';
+---
+
+<footer class="border-line text-muted border-t py-12 text-sm">
+  <div class="wrap flex flex-wrap justify-between gap-4">
+    <span>© {year} Shantanu Das</span>
+    <a href={top} class="hover:text-accent underline underline-offset-4">
+      {top === '/' ? 'Back to home' : 'Back to top'}
+    </a>
+  </div>
+</footer>
