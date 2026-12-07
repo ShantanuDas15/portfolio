@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 const github = 'https://github.com/ShantanuDas15';
@@ -25,11 +24,16 @@ test('projects, profiles and demos are linked', async ({ page }) => {
   }
 });
 
-test('resume links appear only when the PDF exists', async ({ page }) => {
+test('resume buttons download from Drive', async ({ page }) => {
   await page.goto('/');
-  const links = page.locator('a[href="/resume.pdf"]');
-  if (existsSync('public/resume.pdf')) await expect(links.first()).toBeAttached();
-  else await expect(links).toHaveCount(0);
+  const links = page.locator('a[data-umami-event="resume-download"]');
+  await expect(links).toHaveCount(2);
+  for (const link of await links.all()) {
+    await expect(link).toHaveAttribute(
+      'href',
+      /^https:\/\/drive\.google\.com\/uc\?export=download&id=/,
+    );
+  }
 });
 
 test('all sections show without scripts', async ({ browser, baseURL }) => {
