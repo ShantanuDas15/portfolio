@@ -59,6 +59,7 @@ const links = [
 
     <!-- Until a form service is configured, nothing can be submitted -->
     <form
+      data-reveal
       class="bg-surface border-line rounded-card grid content-start gap-4 border p-[clamp(24px,4vw,32px)]"
       method="post"
       action={formId ? `https://formspree.io/f/${formId}` : undefined}

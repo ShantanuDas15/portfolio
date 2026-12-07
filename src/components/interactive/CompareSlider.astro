@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import after from '../../assets/after.webp';
+import before from '../../assets/before.webp';
+
+// Zoomed so the added detail is visible at card size
+const zoom = 'size-full origin-[62%_62%] scale-200 object-cover';
+const label =
+  'pointer-events-none absolute bottom-2.5 rounded-md bg-black/75 px-2.5 py-0.5 font-mono text-[0.8125rem] text-white';
+---
+
+<!-- Without scripts only the upscaled image shows -->
+<div class="compare focus-within:outline-accent relative size-full overflow-hidden focus-within:outline-2 focus-within:-outline-offset-4">
+  <div class="absolute inset-0 overflow-hidden">
+    <Image
+      src={after}
+      width={1200}
+      alt="Detail of an espresso cup upscaled 4x by NeuralLens, crisp"
+      class={zoom}
+    />
+  </div>
+  <div class="js:block absolute inset-0 hidden overflow-hidden [clip-path:inset(0_calc(100%_-_var(--cut,50%))_0_0)]">
+    <Image
+      src={before}
+      width={1200}
+      alt="The same detail at low resolution, soft and blurry"
+      class={zoom}
+    />
+  </div>
+  <span class={`${label} js:block left-2.5 hidden`}>input 300×200</span>
+  <span class={`${label} right-2.5`}>4× 1200×800</span>
+  <div
+    class="js:block pointer-events-none absolute inset-y-0 left-[var(--cut,50%)] -ml-px hidden w-0.5 bg-white"
+    aria-hidden="true"
+  >
+    <span class="absolute top-1/2 left-1/2 -translate-1/2 rounded-full bg-white px-2.5 py-1 font-mono text-sm font-semibold whitespace-nowrap text-[#12161a]">
+      ‹ ›
+    </span>
+  </div>
+  <input
+    type="range"
+    min="0"
+    max="100"
+    value="50"
+    aria-label="Compare original and upscaled image"
+    class="js:block absolute inset-0 m-0 hidden size-full cursor-ew-resize touch-pan-y opacity-0"
+  />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.compare').forEach((compare) => {
+    const range = compare.querySelector('input')!;
+    const update = () => compare.style.setProperty('--cut', `${range.value}%`);
+    range.addEventListener('input', update);
+    update(); // the browser may restore the last value after a reload
+  });
+</script>

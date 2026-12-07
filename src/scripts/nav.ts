@@ -29,8 +29,72 @@ document.addEventListener('click', (event) => {
   target.scrollIntoView({ block: 'start' });
 });
 
-const onScroll = () => header?.toggleAttribute('data-scrolled', scrollY > 8);
-addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+// Progress line, active-section underline and timeline fill
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const progress = document.querySelector<HTMLElement>('#progress');
+const indicator = document.querySelector<HTMLElement>('#indicator');
+const timeline = document.querySelector<HTMLElement>('#timeline');
+const fill = document.querySelector<HTMLElement>('#rail-fill');
+const entries = document.querySelectorAll<HTMLElement>('.entry');
+// Only links whose section is on this page (the 404 page has none)
+const spies = [...(links?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? [])].map(
+  (link) => ({ link, section: document.querySelector(link.getAttribute('href')!)! }),
+);
+let active: HTMLAnchorElement | undefined;
+
+function moveIndicator() {
+  if (!indicator) return;
+  indicator.style.opacity = active ? '1' : '0';
+  if (!active) return;
+  indicator.style.width = `${active.offsetWidth - 24}px`;
+  indicator.style.translate = `${active.parentElement!.offsetLeft + 12}px`;
+}
+
+function update() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  header?.toggleAttribute('data-scrolled', scrollY > 8);
+  if (progress) progress.style.scale = `${max > 0 ? scrollY / max : 0} 1`;
+
+  let current = spies.findLast(
+    ({ section }) => section.getBoundingClientRect().top < innerHeight * 0.4,
+  )?.link;
+  if (max > 0 && scrollY >= max - 2) current = spies.at(-1)?.link;
+  if (current !== active) {
+    active?.removeAttribute('aria-current');
+    current?.setAttribute('aria-current', 'location');
+    active = current;
+    moveIndicator();
+  }
+
+  if (!timeline || !fill) return;
+  const line = innerHeight * 0.65;
+  const box = timeline.getBoundingClientRect();
+  fill.style.scale = `1 ${calm ? 1 : Math.min(1, Math.max(0, (line - box.top) / box.height))}`;
+  entries.forEach((entry) => {
+    const lit = calm || entry.getBoundingClientRect().top < line;
+    entry.toggleAttribute('data-lit', lit);
+    entry.toggleAttribute('data-dim', !lit);
+  });
+}
+
+let queued = false;
+addEventListener(
+  'scroll',
+  () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      update();
+    });
+  },
+  { passive: true },
+);
+addEventListener('resize', () => {
+  update();
+  moveIndicator();
+});
+document.fonts.ready.then(moveIndicator); // link widths change when the font arrives
+update();
 
 export {}; // keeps these names local to this script

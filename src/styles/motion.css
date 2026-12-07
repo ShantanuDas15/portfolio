@@ -1,0 +1,151 @@
+/* Motion from the approved demo. Left unlayered so it can override utility classes.
+   Reduced motion: durations and delays are zeroed in global.css, movement is gated here. */
+:root {
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --accent-soft: rgb(94 234 212 / 0.12);
+}
+:root[data-theme='light'] {
+  --accent-soft: rgb(15 118 110 / 0.1);
+}
+
+/* Hero: lines rise out of a mask, the rest fades in after them.
+   `backwards` fill leaves no hidden or clipped state once an animation ends. */
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.line > span {
+  display: block;
+  animation: rise 0.9s var(--ease) var(--d, 0s) backwards;
+}
+.late {
+  animation: fade 0.8s var(--ease) var(--d, 0s) backwards;
+}
+/* The pitch is the largest paint on a phone: it slides but is never hidden */
+.settle {
+  animation: settle 0.8s var(--ease) backwards;
+}
+@keyframes settle {
+  from {
+    translate: 0 14px;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 110%;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+/* Profile panel: each line is typed in turn */
+.typed > span {
+  animation: type 0.4s steps(28) calc(0.7s + var(--n) * 0.28s) backwards;
+}
+@keyframes type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* Scroll reveal. reveal.ts adds data-wait only to what is still below the screen,
+   so nothing is ever hidden when scripts do not run. */
+[data-reveal='']:where([data-wait], [data-in]) {
+  transition:
+    opacity 0.7s var(--ease),
+    translate 0.7s var(--ease),
+    transform 0.25s var(--ease),
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+[data-reveal=''][data-wait] {
+  opacity: 0;
+  translate: 0 28px;
+}
+[data-reveal='tags'] li {
+  transition:
+    opacity 0.4s var(--ease) calc(var(--i) * 45ms),
+    translate 0.4s var(--ease) calc(var(--i) * 45ms),
+    color 0.2s,
+    border-color 0.2s;
+}
+[data-reveal='tags'][data-wait] li {
+  opacity: 0;
+  translate: 0 10px;
+}
+
+/* Metric bars: before and after, drawn to scale */
+[data-in] .bars i {
+  animation: grow 1s var(--ease) backwards;
+}
+[data-in] .bars i + i {
+  animation-delay: 0.35s;
+}
+@keyframes grow {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* Project cards: glow, lift and tilt (tilt.ts sets the variables) */
+.card {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  transition:
+    transform 0.25s var(--ease),
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.card:is(:hover, :focus-within) {
+  border-color: var(--accent);
+  box-shadow: 0 24px 60px -30px var(--accent);
+}
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 0%),
+    var(--accent-soft),
+    transparent 70%
+  );
+}
+.card:hover::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry))
+      translateY(var(--lift, 0px));
+  }
+  .card:is(:hover, :focus-within) {
+    --lift: -6px;
+  }
+  [data-reveal='tags'] li:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Timeline dots follow the fill */
+.entry::before {
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.entry[data-lit]::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+.entry[data-dim]::before {
+  border-color: var(--line);
+}

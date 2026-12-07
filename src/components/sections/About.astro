@@ -29,11 +29,13 @@ const portrait = Object.values(found)[0]?.default;
     )}
     <div>
       <SectionHeading label="about" title="From model to working service" />
-      <p class="max-w-[52ch] text-[clamp(1.15rem,2vw,1.4rem)] leading-relaxed">{profile.about}</p>
+      <p data-reveal class="max-w-[52ch] text-[clamp(1.15rem,2vw,1.4rem)] leading-relaxed">
+        {profile.about}
+      </p>
     </div>
     <ul class="wide:col-span-full wide:grid-cols-3 grid gap-6">
       {profile.focus.map(({ title, text }) => (
-        <li class="border-line border-t pt-4">
+        <li data-reveal class="border-line border-t pt-4">
           <h3 class="text-[1.3rem] font-semibold">{title}</h3>
           <p class="text-muted mt-1 text-[0.9375rem]">{text}</p>
         </li>

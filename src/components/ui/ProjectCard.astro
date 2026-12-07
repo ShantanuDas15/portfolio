@@ -8,8 +8,11 @@ interface Props {
 const { title, summary, highlights, tags, demoUrl, repoUrl } = Astro.props.project;
 ---
 
-<article class="bg-surface border-line rounded-card flex flex-col overflow-hidden border">
-  <div class="bg-surface-2 relative aspect-[3/2] overflow-hidden">
+<article
+  data-reveal
+  class="card bg-surface border-line rounded-card flex flex-col overflow-hidden border"
+>
+  <div data-media class="bg-surface-2 relative z-[1] aspect-[3/2] overflow-hidden">
     <slot name="media" />
   </div>
   <div class="flex flex-1 flex-col gap-4 p-6">
@@ -31,7 +34,7 @@ const { title, summary, highlights, tags, demoUrl, repoUrl } = Astro.props.proje
         </li>
       ))}
     </ul>
-    <div class="mt-auto flex gap-3 pt-2">
+    <div class="relative z-[2] mt-auto flex gap-3 pt-2">
       <Button href={demoUrl} variant="primary" size="sm" target="_blank" rel="noopener">
         Live Demo<span class="sr-only"> of {title}</span>
       </Button>

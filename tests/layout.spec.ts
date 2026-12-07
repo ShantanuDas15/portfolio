@@ -10,6 +10,8 @@ test('theme choice survives a reload', async ({ page }) => {
 });
 
 test('light theme has no serious accessibility violations', async ({ page }) => {
+  // Measure the settled page, not text that is still fading in
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => localStorage.setItem('theme', 'light'));
   await page.goto('/');
   const { violations } = await new AxeBuilder({ page }).analyze();

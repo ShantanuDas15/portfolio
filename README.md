@@ -2,7 +2,7 @@
 
 Source for Shantanu Das's portfolio website: backend developer (FastAPI, PyTorch).
 
-**Status:** all page sections are built. Animations, contact form and analytics are still to come.
+**Status:** all page sections are built. Contact form and analytics are still to come.
 
 ## Stack
 

@@ -25,18 +25,23 @@ const base = Astro.url.pathname === '/' ? '' : '/';
     <!-- Without scripts the links stay visible on every width -->
     <ul
       id="nav-links"
-      class="max-nav:order-last max-nav:w-full max-nav:js:hidden max-nav:data-open:flex max-nav:flex-col max-nav:pb-3 nav:gap-1 flex flex-wrap"
+      class="nav:relative max-nav:order-last max-nav:w-full max-nav:js:hidden max-nav:data-open:flex max-nav:flex-col max-nav:pb-3 nav:gap-1 flex flex-wrap"
     >
       {sections.map((name) => (
         <li>
           <a
             href={`${base}#${name.toLowerCase()}`}
-            class="text-muted hover:text-text nav:px-3 nav:text-sm block py-2 transition-colors"
+            class="text-muted hover:text-text max-nav:aria-[current]:text-accent nav:aria-[current]:text-text nav:px-3 nav:text-sm block py-2 transition-colors"
           >
             {name}
           </a>
         </li>
       ))}
+      <li
+        id="indicator"
+        class="bg-accent ease-(--ease) max-nav:hidden absolute bottom-0 left-0 h-0.5 w-0 opacity-0 transition-[translate,width,opacity] duration-300"
+        aria-hidden="true"
+      ></li>
     </ul>
 
     {resumeUrl && (
@@ -66,6 +71,11 @@ const base = Astro.url.pathname === '/' ? '' : '/';
       </svg>
     </button>
   </nav>
+  <div
+    id="progress"
+    class="bg-accent absolute -bottom-px left-0 h-px w-full origin-left scale-x-0"
+    aria-hidden="true"
+  ></div>
 </header>
 
 <script>
