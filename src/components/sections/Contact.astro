@@ -34,6 +34,7 @@ const links = [
           <Button
             size="sm"
             id="copy-email"
+            data-umami-event="email-copy"
             data-email={profile.email}
             class="js:inline-flex hidden"
           >
@@ -47,6 +48,7 @@ const links = [
             <a
               class="underline underline-offset-4 [overflow-wrap:anywhere]"
               href={href}
+              data-umami-event={name.toLowerCase()}
               target="_blank"
               rel="noopener"
             >
@@ -64,6 +66,9 @@ const links = [
       method="post"
       action={formId ? `https://formspree.io/f/${formId}` : undefined}
     >
+      {formId && (
+        <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+      )}
       <label class="grid gap-2 text-sm font-medium">
         Name
         <input class={field} name="name" autocomplete="name" required />
@@ -83,9 +88,11 @@ const links = [
       >
         Send message
       </Button>
-      {!formId && (
-        <p class="text-muted text-sm">The form is not connected yet. Please use email.</p>
-      )}
+      <p class="text-muted text-sm">
+        {formId
+          ? 'Messages are delivered through Formspree.'
+          : 'The form is not connected yet. Please use email.'}
+      </p>
     </form>
   </div>
 </section>

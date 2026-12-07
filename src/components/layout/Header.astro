@@ -45,7 +45,13 @@ const base = Astro.url.pathname === '/' ? '' : '/';
     </ul>
 
     {resumeUrl && (
-      <Button href={resumeUrl} download size="sm" class="max-nav:hidden">
+      <Button
+        href={resumeUrl}
+        download
+        data-umami-event="resume-download"
+        size="sm"
+        class="max-nav:hidden"
+      >
         Resume
       </Button>
     )}

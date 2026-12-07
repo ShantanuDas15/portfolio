@@ -33,7 +33,12 @@ const metrics = profile.metrics.map((metric) => {
           View Projects
         </Button>
         {resumeUrl && (
-          <Button href={resumeUrl} download class="max-nav:flex-1">
+          <Button
+            href={resumeUrl}
+            download
+            data-umami-event="resume-download"
+            class="max-nav:flex-1"
+          >
             Download Resume
           </Button>
         )}
