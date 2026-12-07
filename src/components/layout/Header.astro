@@ -1,0 +1,66 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const sections = ['Projects', 'About', 'Skills', 'Experience', 'Contact'];
+// Away from the home page, section links have to lead back to it
+const base = Astro.url.pathname === '/' ? '' : '/';
+---
+
+<header
+  id="header"
+  class="bg-bg data-scrolled:border-line sticky top-0 z-40 border-b border-transparent transition-colors"
+>
+  <nav class="wrap flex flex-wrap items-center gap-x-6" aria-label="Main">
+    <a
+      href={base ? '/' : '#top'}
+      class="font-head mr-auto flex min-h-[68px] items-center text-[1.05rem] font-bold"
+    >
+      <span>
+        Shantanu Das<span class="text-accent">.</span>
+      </span>
+    </a>
+
+    <!-- Without scripts the links stay visible on every width -->
+    <ul
+      id="nav-links"
+      class="max-nav:order-last max-nav:w-full max-nav:js:hidden max-nav:data-open:flex max-nav:flex-col max-nav:pb-3 nav:gap-1 flex flex-wrap"
+    >
+      {sections.map((name) => (
+        <li>
+          <a
+            href={`${base}#${name.toLowerCase()}`}
+            class="text-muted hover:text-text nav:px-3 nav:text-sm block py-2 transition-colors"
+          >
+            {name}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <ThemeToggle />
+
+    <button
+      id="menu-toggle"
+      type="button"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="nav-links"
+      class="border-line hover:border-accent rounded-control max-nav:js:grid ml-[-0.75rem] hidden size-10 flex-none cursor-pointer place-items-center border"
+    >
+      <svg
+        class="size-[18px]"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true"
+      >
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+  </nav>
+</header>
+
+<script>
+  import '../../scripts/nav';
+</script>

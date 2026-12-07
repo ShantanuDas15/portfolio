@@ -1,0 +1,36 @@
+---
+const icon = 'size-[18px]';
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  aria-label="Switch to light theme"
+  class="border-line hover:border-accent rounded-control js:grid hidden size-10 flex-none cursor-pointer place-items-center border"
+>
+  <svg
+    class:list={[icon, 'light:hidden']}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path>
+  </svg>
+  <svg
+    class:list={[icon, 'light:block hidden']}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    aria-hidden="true"
+  >
+    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path>
+  </svg>
+</button>
+
+<script>
+  import '../../scripts/theme';
+</script>
