@@ -17,8 +17,16 @@ export const profile = {
     projects: ['CloneVoice', 'NeuralLens'],
   },
   metrics: [
-    { value: '75.4 → 10.6 s', label: 'PyTorch vocoding on 2 CPUs, after sizing torch threads' },
-    { value: '6.7 → 1.3 GB', label: 'Memory over 30 requests, after fixing a leak' },
+    {
+      value: '75.4 → 10.6 s',
+      ratio: 10.6 / 75.4,
+      label: 'PyTorch vocoding on 2 CPUs, after sizing torch threads',
+    },
+    {
+      value: '6.7 → 1.3 GB',
+      ratio: 1.3 / 6.7,
+      label: 'Memory over 30 requests, after fixing a leak',
+    },
     { value: '54', label: 'REST endpoints across 4 roles in a partner portal backend, built solo' },
     { value: '1,758', label: 'pytest tests in CloneVoice' },
   ],

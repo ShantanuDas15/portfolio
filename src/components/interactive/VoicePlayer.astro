@@ -1,0 +1,51 @@
+---
+import { readFileSync } from 'node:fs';
+
+// 16-bit mono WAV: take the loudest sample for each bar at build time
+const BARS = 56;
+const wav = readFileSync('public/media/voice-sample.wav');
+const start = wav.indexOf('data') + 8;
+const count = Math.floor((wav.length - start) / 2);
+const step = Math.floor(count / BARS);
+const tops = Array.from({ length: BARS }, (_, bar) => {
+  let top = 0;
+  for (let i = bar * step; i < (bar + 1) * step; i++) {
+    top = Math.max(top, Math.abs(wav.readInt16LE(start + i * 2)));
+  }
+  return top;
+});
+const max = Math.max(...tops);
+const peaks = tops.map((top) => Math.max(6, Math.round((top / max) * 100)));
+---
+
+<div class="voice flex h-full flex-col justify-center gap-6 p-6">
+  <div class="flex h-24 items-center gap-[3px]" aria-hidden="true">
+    {peaks.map((height) => (
+      <i
+        class="bg-muted/40 data-on:bg-accent min-w-0.5 flex-1 rounded-[3px] transition-colors"
+        style={`height:${height}%`}
+      />
+    ))}
+  </div>
+  <div class="flex items-center gap-3">
+    <button
+      type="button"
+      aria-label="Play voice sample"
+      class="bg-accent text-on-accent js:grid hidden size-12 flex-none cursor-pointer place-items-center rounded-full motion-safe:transition-transform motion-safe:hover:scale-105"
+    >
+      <svg class="size-[18px] fill-current" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M4 2.5v11l9-5.5z" />
+      </svg>
+    </button>
+    <p class="text-sm leading-snug">
+      “Hello, this is a voice made from a short sample.”
+      <span class="text-muted block">AI-generated speech</span>
+      <span class="text-muted block empty:hidden" role="status" />
+    </p>
+  </div>
+  <audio src="/media/voice-sample.wav" preload="none" />
+</div>
+
+<script>
+  import '../../scripts/voice';
+</script>

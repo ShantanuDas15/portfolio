@@ -4,21 +4,31 @@ import { resumeUrl } from '../../data/resume';
 import ProfilePanel from '../interactive/ProfilePanel.astro';
 import Button from '../ui/Button.astro';
 import SocialLinks from '../ui/SocialLinks.astro';
+
+// Split off the last number, which counts up when it scrolls into view
+const metrics = profile.metrics.map((metric) => {
+  const [, before, count, after] = metric.value.match(/^(.*?)([\d,]+(?:\.\d+)?)(\D*)$/)!;
+  return { ...metric, before, count, after };
+});
 ---
 
 <div id="top" class="wrap pt-[clamp(32px,6vw,80px)] pb-12">
   <div class="wide:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] grid items-center gap-[clamp(32px,5vw,64px)]">
     <div>
       <h1 class="text-[clamp(2.75rem,7vw,5.25rem)] leading-none font-bold tracking-[-0.045em]">
-        {profile.name}
+        <span class="line">
+          <span>{profile.name}</span>
+        </span>
       </h1>
       <p class="font-head text-accent mt-6 text-[clamp(1.25rem,2.4vw,1.75rem)] leading-tight font-medium">
-        {profile.role.map((line) => (
-          <span class="block">{line}</span>
+        {profile.role.map((line, i) => (
+          <span class="line">
+            <span style={`--d:${0.12 + i * 0.1}s`}>{line}</span>
+          </span>
         ))}
       </p>
-      <p class="text-muted mt-4 max-w-[46ch] text-[1.0625rem]">{profile.pitch}</p>
-      <div class="mt-8 flex flex-wrap gap-3">
+      <p class="settle text-muted mt-4 max-w-[46ch] text-[1.0625rem]">{profile.pitch}</p>
+      <div class="late mt-8 flex flex-wrap gap-3" style="--d:0.6s">
         <Button href="#projects" variant="primary" class="max-nav:w-full">
           View Projects
         </Button>
@@ -31,7 +41,7 @@ import SocialLinks from '../ui/SocialLinks.astro';
           Contact
         </Button>
       </div>
-      <div class="mt-6">
+      <div class="late mt-6" style="--d:0.75s">
         <SocialLinks />
       </div>
     </div>
@@ -39,11 +49,22 @@ import SocialLinks from '../ui/SocialLinks.astro';
   </div>
 
   <ul class="border-line wide:grid-cols-4 mt-24 grid grid-cols-2 gap-6 border-t pt-8">
-    {profile.metrics.map(({ value, label }) => (
-      <li>
+    {metrics.map(({ before, count, after, label, ratio }) => (
+      <li data-reveal>
         <strong class="font-head block text-[clamp(1.35rem,3vw,2.25rem)] leading-tight font-semibold tabular-nums">
-          {value}
+          {before}
+          <span data-count>{count}</span>
+          {after}
         </strong>
+        {ratio && (
+          <div class="bars mt-3 grid gap-[3px]" aria-hidden="true">
+            <i class="bg-muted/45 block h-1 origin-left rounded-sm" />
+            <i
+              class="bg-accent block h-1 origin-left rounded-sm"
+              style={`width:${Math.round(ratio * 100)}%`}
+            />
+          </div>
+        )}
         <p class="text-muted mt-2 text-sm">{label}</p>
       </li>
     ))}

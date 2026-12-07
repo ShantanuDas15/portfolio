@@ -20,10 +20,12 @@ const rows = [
     <span>GET /shantanu</span>
     <span class="text-accent">200 OK</span>
   </div>
-  <div class="px-4 py-5">
-    <span class="block">{'{'}</span>
+  <div class="typed px-4 py-5">
+    <span class="block" style="--n:0">
+      {'{'}
+    </span>
     {rows.map(({ key, values, list, href }, row) => (
-      <span class="block pl-[4ch] -indent-[2ch]">
+      <span class="block pl-[4ch] -indent-[2ch]" style={`--n:${row + 1}`}>
         <span class="text-muted">"{key}"</span>
         {': '}
         {list && '['}
@@ -41,6 +43,8 @@ const rows = [
         {row < rows.length - 1 && ','}
       </span>
     ))}
-    <span class="block">{'}'}</span>
+    <span class="block" style={`--n:${rows.length + 1}`}>
+      {'}'}
+    </span>
   </div>
 </div>

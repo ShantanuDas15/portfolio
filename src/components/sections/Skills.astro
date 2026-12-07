@@ -7,7 +7,10 @@ import TagList from '../ui/TagList.astro';
 <section id="skills" class="wrap py-[clamp(72px,10vw,128px)]">
   <SectionHeading label="skills" title="What I work with" />
   {skills.map(({ group, items }) => (
-    <div class="border-line nav:grid-cols-[220px_minmax(0,1fr)] grid gap-x-6 gap-y-3 border-t py-6">
+    <div
+      data-reveal="tags"
+      class="border-line nav:grid-cols-[220px_minmax(0,1fr)] grid gap-x-6 gap-y-3 border-t py-6"
+    >
       <h3 class="text-[1.3rem] font-semibold">{group}</h3>
       <TagList items={items} label={`${group} skills`} />
     </div>

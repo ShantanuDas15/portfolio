@@ -5,9 +5,17 @@ import SectionHeading from '../ui/SectionHeading.astro';
 
 <section id="experience" class="wrap py-[clamp(72px,10vw,128px)]">
   <SectionHeading label="experience & education" title="The path so far" />
-  <ol class="before:bg-line relative max-w-[820px] pl-10 before:absolute before:top-2 before:bottom-2 before:left-[7px] before:w-0.5">
+  <ol
+    id="timeline"
+    class="before:bg-line relative max-w-[820px] pl-10 before:absolute before:top-2 before:bottom-2 before:left-[7px] before:w-0.5"
+  >
+    <li
+      id="rail-fill"
+      class="bg-accent absolute top-2 bottom-2 left-[7px] w-0.5 origin-top scale-y-0"
+      aria-hidden="true"
+    ></li>
     {timeline.map(({ when, title, place, points }) => (
-      <li class="before:bg-bg before:border-accent relative pb-12 last:pb-0 before:absolute before:top-1.5 before:-left-10 before:size-4 before:rounded-full before:border-2">
+      <li class="entry before:bg-bg before:border-accent relative pb-12 last:pb-0 before:absolute before:top-1.5 before:-left-10 before:size-4 before:rounded-full before:border-2">
         <p class="text-muted font-mono text-[0.8125rem]">{when}</p>
         <h3 class="my-1 text-[1.3rem] font-semibold">{title}</h3>
         <p class="text-muted">{place}</p>

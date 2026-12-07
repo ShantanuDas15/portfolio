@@ -1,12 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
-import after from '../../assets/after.webp';
+import { existsSync } from 'node:fs';
+import CompareSlider from '../interactive/CompareSlider.astro';
+import VoicePlayer from '../interactive/VoicePlayer.astro';
 import ProjectCard from '../ui/ProjectCard.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-// CloneVoice's speech pipeline, shown until the audio sample is added
+// The player appears only once the voice sample is added
+const hasVoice = existsSync('public/media/voice-sample.wav');
+// CloneVoice's speech pipeline, shown until then
 const pipeline = ['Your text', 'Speaker encoder', 'Tacotron 2', 'WaveRNN', 'Speech'];
 ---
 
@@ -14,25 +17,19 @@ const pipeline = ['Your text', 'Speaker encoder', 'Tacotron 2', 'WaveRNN', 'Spee
   <SectionHeading
     label="projects"
     title="Two models, built and deployed"
-    intro="Live demos and source code for both."
+    intro={
+      hasVoice
+        ? 'Play the audio, drag the image. Both samples come from the projects themselves.'
+        : 'Drag the image to compare. Live demos and source code for both.'
+    }
   />
   <div class="wide:max-w-none wide:grid-cols-2 grid max-w-[620px] gap-6">
     {projects.map(({ data }) => (
       <ProjectCard project={data}>
         {data.media === 'compare' ? (
-          <figure slot="media" class="size-full">
-            <Image
-              src={after}
-              alt="Espresso cup photo upscaled 4x by NeuralLens"
-              layout="constrained"
-              width={620}
-              height={413}
-              class="size-full object-cover"
-            />
-            <figcaption class="absolute right-2.5 bottom-2.5 rounded-md bg-black/75 px-2.5 py-0.5 font-mono text-[0.8125rem] text-white">
-              4× output
-            </figcaption>
-          </figure>
+          <CompareSlider slot="media" />
+        ) : hasVoice ? (
+          <VoicePlayer slot="media" />
         ) : (
           <ol
             slot="media"

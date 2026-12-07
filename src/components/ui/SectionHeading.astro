@@ -7,7 +7,7 @@ interface Props {
 const { label, title, intro } = Astro.props;
 ---
 
-<div class="mb-12 grid max-w-[60ch] gap-3">
+<div data-reveal class="mb-12 grid max-w-[60ch] gap-3">
   <span class="text-accent font-mono text-[0.8125rem]">{label}</span>
   <h2 class="text-[clamp(1.9rem,4vw,2.75rem)] font-semibold">{title}</h2>
   {intro && <p class="text-muted">{intro}</p>}
