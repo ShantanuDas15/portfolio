@@ -1,16 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
 import { existsSync } from 'node:fs';
+import { Image } from 'astro:assets';
+import clonevoice from '../../assets/clonevoice.webp';
 import CompareSlider from '../interactive/CompareSlider.astro';
 import VoicePlayer from '../interactive/VoicePlayer.astro';
 import ProjectCard from '../ui/ProjectCard.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-// The player appears only once the voice sample is added
+// The player replaces the screenshot once the voice sample is added
 const hasVoice = existsSync('public/media/voice-sample.wav');
-// CloneVoice's speech pipeline, shown until then
-const pipeline = ['Your text', 'Speaker encoder', 'Tacotron 2', 'WaveRNN', 'Speech'];
 ---
 
 <section id="projects" class="wrap py-[clamp(72px,10vw,128px)]">
@@ -31,22 +31,15 @@ const pipeline = ['Your text', 'Speaker encoder', 'Tacotron 2', 'WaveRNN', 'Spee
         ) : hasVoice ? (
           <VoicePlayer slot="media" />
         ) : (
-          <ol
+          <Image
             slot="media"
-            class="flex h-full flex-col items-center justify-center gap-1 font-mono text-[0.8125rem]"
-            aria-label="Speech generation pipeline"
-          >
-            {pipeline.map((step, i) => (
-              <li class="flex flex-col items-center gap-1">
-                {i > 0 && (
-                  <span class="text-muted leading-none" aria-hidden="true">
-                    ↓
-                  </span>
-                )}
-                <span class="bg-surface border-line rounded-lg border px-3 py-0.5">{step}</span>
-              </li>
-            ))}
-          </ol>
+            src={clonevoice}
+            alt="CloneVoice home page: “Clone a voice. Say anything.” above a voice waveform"
+            layout="constrained"
+            width={620}
+            height={413}
+            class="size-full object-cover"
+          />
         )}
       </ProjectCard>
     ))}
