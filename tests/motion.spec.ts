@@ -13,7 +13,7 @@ test('with reduced motion all content shows and cards stay flat', async ({ page 
 
 test('sections reveal and numbers finish counting on scroll', async ({ page }) => {
   await page.goto('/');
-  const contact = page.locator('#contact form');
+  const contact = page.locator('#contact [data-reveal]').first();
   await expect(contact).toHaveAttribute('data-wait', '');
   await contact.scrollIntoViewIfNeeded();
   await expect(contact).toHaveCSS('opacity', '1');

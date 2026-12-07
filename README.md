@@ -2,7 +2,9 @@
 
 Source for Shantanu Das's portfolio website: backend developer (FastAPI, PyTorch).
 
-**Status:** the site is built. The contact form and analytics switch on once configured; it is not deployed yet.
+**Live:** https://shantanudas.dev
+
+**Status:** live. The contact form and analytics switch on once configured.
 
 ## Stack
 

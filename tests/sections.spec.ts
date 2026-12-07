@@ -56,10 +56,11 @@ test('no phone number is published', async ({ page }) => {
   expect(await page.content()).not.toMatch(/\+91|(?<![\d.])\d{10}(?![\d.])/);
 });
 
-test('the form cannot be submitted until it is connected', async ({ page }) => {
+test('no form is shown until it can deliver messages', async ({ page }) => {
   test.skip(!!process.env.PUBLIC_FORMSPREE_ID, 'form is connected');
   await page.goto('/');
-  await expect(page.getByRole('button', { name: 'Send message' })).toBeDisabled();
+  await expect(page.locator('form')).toHaveCount(0);
+  await expect(page.locator('#contact a[href^="mailto:"]')).toBeVisible();
 });
 
 test('copy button reports the result', async ({ page, context, browserName }) => {
