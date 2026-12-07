@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../../data/profile';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+// The portrait appears only once src/assets/portrait.webp exists
+const found = import.meta.glob<{ default: ImageMetadata }>('../../assets/portrait.webp', {
+  eager: true,
+});
+const portrait = Object.values(found)[0]?.default;
+---
+
+<section id="about" class="wrap py-[clamp(72px,10vw,128px)]">
+  <div
+    class:list={[
+      'grid items-center gap-x-16 gap-y-12',
+      portrait && 'wide:grid-cols-[minmax(0,300px)_minmax(0,1fr)]',
+    ]}
+  >
+    {portrait && (
+      <Image
+        src={portrait}
+        alt={`Portrait of ${profile.name}`}
+        layout="constrained"
+        width={300}
+        height={375}
+        class="border-line rounded-card max-w-[280px] border wide:max-w-full"
+      />
+    )}
+    <div>
+      <SectionHeading label="about" title="From model to working service" />
+      <p class="max-w-[52ch] text-[clamp(1.15rem,2vw,1.4rem)] leading-relaxed">{profile.about}</p>
+    </div>
+    <ul class="wide:col-span-full wide:grid-cols-3 grid gap-6">
+      {profile.focus.map(({ title, text }) => (
+        <li class="border-line border-t pt-4">
+          <h3 class="text-[1.3rem] font-semibold">{title}</h3>
+          <p class="text-muted mt-1 text-[0.9375rem]">{text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

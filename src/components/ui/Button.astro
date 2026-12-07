@@ -7,13 +7,20 @@ type Props = {
 } & HTMLAttributes<'a'> &
   HTMLAttributes<'button'>;
 
-const { variant = 'secondary', size = 'md', href, class: className, ...rest } = Astro.props;
+const {
+  variant = 'secondary',
+  size = 'md',
+  href,
+  type = 'button',
+  class: className,
+  ...rest
+} = Astro.props;
 const Tag = href ? 'a' : 'button';
 ---
 
 <Tag
   href={href}
-  type={href ? undefined : 'button'}
+  type={href ? undefined : type}
   class:list={[
     'rounded-control inline-flex cursor-pointer items-center justify-center gap-2 border font-medium',
     'transition-[translate,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-0',

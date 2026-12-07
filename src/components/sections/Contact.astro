@@ -1,0 +1,94 @@
+---
+import { profile } from '../../data/profile';
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const formId = import.meta.env.PUBLIC_FORMSPREE_ID;
+const field =
+  'bg-bg border-line focus:border-accent rounded-control w-full border px-3.5 py-3 font-normal';
+const links = [
+  { name: 'LinkedIn', href: profile.linkedin },
+  { name: 'GitHub', href: profile.github },
+];
+---
+
+<section id="contact" class="wrap py-[clamp(72px,10vw,128px)]">
+  <div class="wide:grid-cols-2 grid gap-16">
+    <div>
+      <SectionHeading
+        label="contact"
+        title="Let’s talk about your backend"
+        intro="Email is the quickest way to reach me."
+      />
+      <ul>
+        <li class="border-line flex flex-wrap items-center justify-between gap-3 border-t py-4">
+          <div>
+            <span class="text-muted block text-sm">Email</span>
+            <a
+              class="underline underline-offset-4 [overflow-wrap:anywhere]"
+              href={`mailto:${profile.email}`}
+            >
+              {profile.email}
+            </a>
+          </div>
+          <Button
+            size="sm"
+            id="copy-email"
+            data-email={profile.email}
+            class="js:inline-flex hidden"
+          >
+            Copy
+          </Button>
+          <p id="copy-status" role="status" class="text-muted w-full text-sm empty:hidden"></p>
+        </li>
+        {links.map(({ name, href }) => (
+          <li class="border-line border-t py-4">
+            <span class="text-muted block text-sm">{name}</span>
+            <a
+              class="underline underline-offset-4 [overflow-wrap:anywhere]"
+              href={href}
+              target="_blank"
+              rel="noopener"
+            >
+              {href.replace(/^https:\/\/(www\.)?|\/$/g, '')}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Until a form service is configured, nothing can be submitted -->
+    <form
+      class="bg-surface border-line rounded-card grid content-start gap-4 border p-[clamp(24px,4vw,32px)]"
+      method="post"
+      action={formId ? `https://formspree.io/f/${formId}` : undefined}
+    >
+      <label class="grid gap-2 text-sm font-medium">
+        Name
+        <input class={field} name="name" autocomplete="name" required />
+      </label>
+      <label class="grid gap-2 text-sm font-medium">
+        Email
+        <input class={field} name="email" type="email" autocomplete="email" required />
+      </label>
+      <label class="grid gap-2 text-sm font-medium">
+        Message<textarea class={`${field} min-h-32 resize-y`} name="message" required></textarea>
+      </label>
+      <Button
+        type="submit"
+        variant="primary"
+        disabled={!formId}
+        class="disabled:cursor-default disabled:opacity-50"
+      >
+        Send message
+      </Button>
+      {!formId && (
+        <p class="text-muted text-sm">The form is not connected yet. Please use email.</p>
+      )}
+    </form>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/copy-email';
+</script>

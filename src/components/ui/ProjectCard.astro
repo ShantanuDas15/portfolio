@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Button from './Button.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+}
+const { title, summary, highlights, tags, demoUrl, repoUrl } = Astro.props.project;
+---
+
+<article class="bg-surface border-line rounded-card flex flex-col overflow-hidden border">
+  <div class="bg-surface-2 relative aspect-[3/2] overflow-hidden">
+    <slot name="media" />
+  </div>
+  <div class="flex flex-1 flex-col gap-4 p-6">
+    <div>
+      <h3 class="text-[1.3rem] font-semibold">{title}</h3>
+      <p class="text-muted mt-1.5">{summary}</p>
+    </div>
+    <ul class="grid gap-2">
+      {highlights.map((point) => (
+        <li class="text-muted before:bg-accent relative pl-4 text-[0.9375rem] before:absolute before:top-[0.7em] before:left-0 before:h-0.5 before:w-1.5">
+          {point}
+        </li>
+      ))}
+    </ul>
+    <ul class="flex flex-wrap gap-2" aria-label={`${title} technologies`}>
+      {tags.map((tag) => (
+        <li class="bg-surface-2 border-line rounded-lg border px-2.5 py-0.5 font-mono text-xs">
+          {tag}
+        </li>
+      ))}
+    </ul>
+    <div class="mt-auto flex gap-3 pt-2">
+      <Button href={demoUrl} variant="primary" size="sm" target="_blank" rel="noopener">
+        Live Demo<span class="sr-only"> of {title}</span>
+      </Button>
+      <Button href={repoUrl} size="sm" target="_blank" rel="noopener">
+        GitHub<span class="sr-only"> repository for {title}</span>
+      </Button>
+    </div>
+  </div>
+</article>
