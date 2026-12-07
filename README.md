@@ -2,7 +2,7 @@
 
 Source for Shantanu Das's portfolio website: backend developer (FastAPI, PyTorch).
 
-**Status:** all page sections are built. Contact form and analytics are still to come.
+**Status:** the site is built. The contact form and analytics switch on once configured; it is not deployed yet.
 
 ## Stack
 
@@ -16,6 +16,8 @@ Requires Node.js 24.
 npm ci
 npm run dev
 ```
+
+The contact form and analytics are off unless set in `.env`; see `.env.example`.
 
 ## Checks
 

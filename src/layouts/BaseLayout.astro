@@ -6,13 +6,30 @@ import '../styles/global.css';
 import '../styles/motion.css';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
+import { timeline } from '../data/experience';
+import { profile } from '../data/profile';
+import interFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import headFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 
 interface Props {
   title: string;
   description: string;
+  /** Keep the page out of search results */
+  noindex?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og-image.png', Astro.site);
+const { PUBLIC_UMAMI_SRC: umamiSrc, PUBLIC_UMAMI_WEBSITE_ID: umamiId } = import.meta.env;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: timeline[0].title,
+  url: Astro.site,
+  sameAs: [profile.github, profile.linkedin],
+};
 ---
 
 <!doctype html>
@@ -22,8 +39,32 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={headFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name}, ${profile.role.join(', ')}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+    <!-- Analytics loads only when configured, and counts only the live domain -->
+    {umamiSrc && umamiId && (
+      <script
+        is:inline
+        defer
+        src={umamiSrc}
+        data-website-id={umamiId}
+        data-domains="shantanudas.dev"
+      />
+    )}
     <!-- Runs before first paint, so the saved theme never flashes -->
     <script is:inline>
       try {

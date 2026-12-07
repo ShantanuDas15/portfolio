@@ -6,6 +6,7 @@ interface Props {
   project: CollectionEntry<'projects'>['data'];
 }
 const { title, summary, highlights, tags, demoUrl, repoUrl } = Astro.props.project;
+const event = title.toLowerCase();
 ---
 
 <article
@@ -35,10 +36,23 @@ const { title, summary, highlights, tags, demoUrl, repoUrl } = Astro.props.proje
       ))}
     </ul>
     <div class="relative z-[2] mt-auto flex gap-3 pt-2">
-      <Button href={demoUrl} variant="primary" size="sm" target="_blank" rel="noopener">
+      <Button
+        href={demoUrl}
+        data-umami-event={`demo-${event}`}
+        variant="primary"
+        size="sm"
+        target="_blank"
+        rel="noopener"
+      >
         Live Demo<span class="sr-only"> of {title}</span>
       </Button>
-      <Button href={repoUrl} size="sm" target="_blank" rel="noopener">
+      <Button
+        href={repoUrl}
+        data-umami-event={`repo-${event}`}
+        size="sm"
+        target="_blank"
+        rel="noopener"
+      >
         GitHub<span class="sr-only"> repository for {title}</span>
       </Button>
     </div>
