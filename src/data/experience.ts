@@ -4,9 +4,11 @@ export const timeline = [
     title: 'Associate Software Engineer',
     place: 'Sysfore Technologies, Bangalore',
     points: [
-      'FastAPI task-delegation workflow with 12 states, approvals and early reversion',
-      'Daily leave sync and idempotent Celery jobs that transfer and revert task ownership',
-      'PostgreSQL exclusion constraint, optimistic locking and audit history',
+      'FastAPI task-delegation workflow: 13 states, backup/manager approval and early reversion',
+      'Attendance Portal API integration with a daily leave sync that blocks delegations lacking approved leave',
+      'Idempotent Celery jobs that transfer task ownership at leave start and restore it at leave end',
+      'Delegation cancellation with immediate rollback, and date-range re-assignment with automatic hand-back',
+      'Pydantic-validated REST endpoints, with pytest tests using a mocked leave API and frozen clock',
     ],
   },
   {

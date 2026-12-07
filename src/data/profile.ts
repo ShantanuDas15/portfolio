@@ -4,7 +4,7 @@ export const profile = {
   pitch:
     'I build APIs that keep machine-learning models responsive: queues, limits, failure handling and tests around the inference.',
   about:
-    'I’m a software engineer at Sysfore Technologies in Bangalore, building FastAPI services on PostgreSQL. In my own projects I take PyTorch models for voice and images and run them as deployed web applications.',
+    'I’m a software engineer at Sysfore Technologies in Bangalore, building FastAPI services and background jobs. In my own projects I take PyTorch models for voice and images and run them as deployed web applications.',
   email: 'shantanudas1361@gmail.com',
   github: 'https://github.com/ShantanuDas15',
   linkedin: 'https://www.linkedin.com/in/shantanu-das-swe/',

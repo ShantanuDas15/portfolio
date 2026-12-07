@@ -62,9 +62,13 @@ test('the form cannot be submitted until it is connected', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Send message' })).toBeDisabled();
 });
 
-test('copy button reports the result', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('copy button reports the result', async ({ page, context, browserName }) => {
+  // Only Chromium lets a test grant clipboard access; elsewhere either outcome is valid
+  const chromium = browserName === 'chromium';
+  if (chromium) await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');
   await page.getByRole('button', { name: 'Copy' }).click();
-  await expect(page.getByRole('status')).toHaveText('Email address copied.');
+  await expect(page.getByRole('status')).toHaveText(
+    chromium ? 'Email address copied.' : /copied|blocked/,
+  );
 });
