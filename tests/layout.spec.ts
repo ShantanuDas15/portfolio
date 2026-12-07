@@ -55,13 +55,14 @@ test('unknown addresses show the 404 page with a way back', async ({ page }) => 
 
 test('narrowest screens do not scroll sideways, and links work without scripts', async ({
   browser,
+  baseURL,
 }) => {
   const context = await browser.newContext({
     javaScriptEnabled: false,
     viewport: { width: 320, height: 700 },
   });
   const page = await context.newPage();
-  await page.goto('http://localhost:4321/');
+  await page.goto(baseURL!);
   await expect(page.getByRole('navigation').getByRole('link', { name: 'Contact' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await context.close();
