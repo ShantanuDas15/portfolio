@@ -1,0 +1,70 @@
+import { existsSync } from 'node:fs';
+import { expect, test } from '@playwright/test';
+
+const github = 'https://github.com/ShantanuDas15';
+const linkedin = 'https://www.linkedin.com/in/shantanu-das-swe/';
+
+test('role and profile links are visible without scrolling', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText('Backend Developer', { exact: true }).first()).toBeInViewport();
+  await expect(page.locator(`a[href="${github}"]`).first()).toBeInViewport();
+  await expect(page.locator(`a[href="${linkedin}"]`).first()).toBeInViewport();
+});
+
+test('projects, profiles and demos are linked', async ({ page }) => {
+  await page.goto('/');
+  for (const href of [
+    github,
+    linkedin,
+    'https://voice.shantanudas.dev',
+    'https://app.shantanudas.dev',
+    `${github}/Clone-Voice`,
+    `${github}/NeuralLens`,
+  ]) {
+    await expect(page.locator(`a[href="${href}"]`).first()).toBeAttached();
+  }
+});
+
+test('resume links appear only when the PDF exists', async ({ page }) => {
+  await page.goto('/');
+  const links = page.locator('a[href="/resume.pdf"]');
+  if (existsSync('public/resume.pdf')) await expect(links.first()).toBeAttached();
+  else await expect(links).toHaveCount(0);
+});
+
+test('all sections show without scripts', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(baseURL!);
+  for (const id of ['projects', 'about', 'skills', 'experience', 'contact']) {
+    await expect(page.locator(`#${id} h2`)).toBeVisible();
+  }
+  await context.close();
+});
+
+test('no sideways scroll at any target width', async ({ page }) => {
+  await page.goto('/');
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(extra, `at ${width}px`).toBeLessThanOrEqual(0);
+  }
+});
+
+test('no phone number is published', async ({ page }) => {
+  await page.goto('/');
+  expect(await page.content()).not.toMatch(/\+91|(?<![\d.])\d{10}(?![\d.])/);
+});
+
+test('the form cannot be submitted until it is connected', async ({ page }) => {
+  test.skip(!!process.env.PUBLIC_FORMSPREE_ID, 'form is connected');
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: 'Send message' })).toBeDisabled();
+});
+
+test('copy button reports the result', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Copy' }).click();
+  await expect(page.getByRole('status')).toHaveText('Email address copied.');
+});

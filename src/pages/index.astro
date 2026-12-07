@@ -1,30 +1,21 @@
 ---
-import SectionHeading from '../components/ui/SectionHeading.astro';
+import About from '../components/sections/About.astro';
+import Contact from '../components/sections/Contact.astro';
+import Experience from '../components/sections/Experience.astro';
+import Hero from '../components/sections/Hero.astro';
+import Projects from '../components/sections/Projects.astro';
+import Skills from '../components/sections/Skills.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-// Placeholders: the real sections arrive in phase 5
-const sections = [
-  { id: 'projects', label: 'projects', title: 'Two models, built and deployed' },
-  { id: 'about', label: 'about', title: 'From model to working service' },
-  { id: 'skills', label: 'skills', title: 'What I work with' },
-  { id: 'experience', label: 'experience & education', title: 'The path so far' },
-  { id: 'contact', label: 'contact', title: 'Let’s talk about your backend' },
-];
 ---
 
 <BaseLayout
   title="Shantanu Das — Backend Developer (FastAPI, PyTorch)"
   description="Portfolio of Shantanu Das, backend developer (FastAPI, PyTorch)."
 >
-  <div id="top" class="wrap py-20">
-    <h1 class="text-[clamp(2.75rem,7vw,5.25rem)] leading-none font-bold tracking-[-0.045em]">
-      Shantanu Das
-    </h1>
-    <p class="font-head text-accent mt-6 text-2xl">Backend Developer, FastAPI &amp; PyTorch</p>
-  </div>
-  {sections.map(({ id, label, title }) => (
-    <section id={id} class="wrap py-24">
-      <SectionHeading label={label} title={title} intro="This section is being built." />
-    </section>
-  ))}
+  <Hero />
+  <Projects />
+  <About />
+  <Skills />
+  <Experience />
+  <Contact />
 </BaseLayout>

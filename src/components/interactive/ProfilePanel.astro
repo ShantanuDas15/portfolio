@@ -1,0 +1,46 @@
+---
+import { profile } from '../../data/profile';
+
+const { role, current, backend, ml, projects } = profile.panel;
+const rows = [
+  { key: 'role', values: [role], list: false },
+  { key: 'current', values: [current], list: false },
+  { key: 'backend', values: backend, list: true },
+  { key: 'ml', values: ml, list: true },
+  { key: 'projects', values: projects, list: true, href: '#projects' },
+];
+---
+
+<div
+  class="bg-surface border-line rounded-card overflow-hidden border font-mono text-[0.8125rem] leading-8"
+  role="group"
+  aria-label="Profile summary"
+>
+  <div class="border-line text-muted flex justify-between gap-3 border-b px-4 py-2">
+    <span>GET /shantanu</span>
+    <span class="text-accent">200 OK</span>
+  </div>
+  <div class="px-4 py-5">
+    <span class="block">{'{'}</span>
+    {rows.map(({ key, values, list, href }, row) => (
+      <span class="block pl-[4ch] -indent-[2ch]">
+        <span class="text-muted">"{key}"</span>
+        {': '}
+        {list && '['}
+        {values.map((value, i) => (
+          <Fragment>
+            {href ? (
+              <a class="text-accent underline underline-offset-4" href={href}>{`"${value}"`}</a>
+            ) : (
+              <span class="text-accent">{`"${value}"`}</span>
+            )}
+            {i < values.length - 1 && ', '}
+          </Fragment>
+        ))}
+        {list && ']'}
+        {row < rows.length - 1 && ','}
+      </span>
+    ))}
+    <span class="block">{'}'}</span>
+  </div>
+</div>

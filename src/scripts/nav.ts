@@ -32,3 +32,5 @@ document.addEventListener('click', (event) => {
 const onScroll = () => header?.toggleAttribute('data-scrolled', scrollY > 8);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
+
+export {}; // keeps these names local to this script

@@ -19,3 +19,5 @@ button?.addEventListener('click', () => {
 });
 
 label();
+
+export {}; // keeps these names local to this script

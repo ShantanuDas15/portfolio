@@ -1,4 +1,6 @@
 ---
+import { resumeUrl } from '../../data/resume';
+import Button from '../ui/Button.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 const sections = ['Projects', 'About', 'Skills', 'Experience', 'Contact'];
@@ -37,6 +39,11 @@ const base = Astro.url.pathname === '/' ? '' : '/';
       ))}
     </ul>
 
+    {resumeUrl && (
+      <Button href={resumeUrl} download size="sm" class="max-nav:hidden">
+        Resume
+      </Button>
+    )}
     <ThemeToggle />
 
     <button
