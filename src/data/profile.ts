@@ -8,7 +8,9 @@ export const profile = {
   email: 'shantanudas1361@gmail.com',
   github: 'https://github.com/ShantanuDas15',
   linkedin: 'https://www.linkedin.com/in/shantanu-das-swe/',
-  resume: '/resume.pdf',
+  // Direct download from Google Drive. Upload new versions to the same Drive file
+  // to keep this link, and keep the phone number out of that file.
+  resume: 'https://drive.google.com/uc?export=download&id=1uzOj1uKY_7rtO-A7gb3_BzGM4zw8fh3P',
   panel: {
     role: 'Backend Developer',
     current: 'Associate Software Engineer, Sysfore',
