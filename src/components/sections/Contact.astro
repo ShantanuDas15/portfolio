@@ -13,7 +13,7 @@ const links = [
 ---
 
 <section id="contact" class="wrap py-[clamp(72px,10vw,128px)]">
-  <div class="wide:grid-cols-2 grid gap-16">
+  <div class:list={['grid gap-16', formId ? 'wide:grid-cols-2' : 'max-w-[620px]']}>
     <div>
       <SectionHeading
         label="contact"
@@ -59,41 +59,32 @@ const links = [
       </ul>
     </div>
 
-    <!-- Until a form service is configured, nothing can be submitted -->
-    <form
-      data-reveal
-      class="bg-surface border-line rounded-card grid content-start gap-4 border p-[clamp(24px,4vw,32px)]"
-      method="post"
-      action={formId ? `https://formspree.io/f/${formId}` : undefined}
-    >
-      {formId && (
-        <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
-      )}
-      <label class="grid gap-2 text-sm font-medium">
-        Name
-        <input class={field} name="name" autocomplete="name" required />
-      </label>
-      <label class="grid gap-2 text-sm font-medium">
-        Email
-        <input class={field} name="email" type="email" autocomplete="email" required />
-      </label>
-      <label class="grid gap-2 text-sm font-medium">
-        Message<textarea class={`${field} min-h-32 resize-y`} name="message" required></textarea>
-      </label>
-      <Button
-        type="submit"
-        variant="primary"
-        disabled={!formId}
-        class="disabled:cursor-default disabled:opacity-50"
+    <!-- Shown only once a form service is configured -->
+    {formId && (
+      <form
+        data-reveal
+        class="bg-surface border-line rounded-card grid content-start gap-4 border p-[clamp(24px,4vw,32px)]"
+        method="post"
+        action={`https://formspree.io/f/${formId}`}
       >
-        Send message
-      </Button>
-      <p class="text-muted text-sm">
-        {formId
-          ? 'Messages are delivered through Formspree.'
-          : 'The form is not connected yet. Please use email.'}
-      </p>
-    </form>
+        <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+        <label class="grid gap-2 text-sm font-medium">
+          Name
+          <input class={field} name="name" autocomplete="name" required />
+        </label>
+        <label class="grid gap-2 text-sm font-medium">
+          Email
+          <input class={field} name="email" type="email" autocomplete="email" required />
+        </label>
+        <label class="grid gap-2 text-sm font-medium">
+          Message<textarea class={`${field} min-h-32 resize-y`} name="message" required></textarea>
+        </label>
+        <Button type="submit" variant="primary">
+          Send message
+        </Button>
+        <p class="text-muted text-sm">Messages are delivered through Formspree.</p>
+      </form>
+    )}
   </div>
 </section>
 
