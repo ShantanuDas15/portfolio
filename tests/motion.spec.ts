@@ -45,3 +45,21 @@ test('audio plays only on request', async ({ page }) => {
   await play.press('Enter');
   await expect(audio).toHaveJSProperty('paused', false);
 });
+
+test('the profile panel types each line rather than popping it in', async ({ page }) => {
+  await page.goto('/');
+  // Freeze the second line halfway through: it must be partly uncovered
+  const clip = await page
+    .locator('.typed > span')
+    .nth(1)
+    .evaluate((line) => {
+      const [typing] = line.getAnimations();
+      const { delay, duration } = typing.effect!.getTiming();
+      typing.pause();
+      typing.currentTime = delay! + Number(duration) / 4;
+      return getComputedStyle(line).clipPath;
+    });
+  const hidden = Number(clip.match(/inset\(\S+ ([\d.]+)%/)?.[1]);
+  expect(hidden, clip).toBeGreaterThan(50);
+  expect(hidden, clip).toBeLessThan(100);
+});

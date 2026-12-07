@@ -47,9 +47,13 @@
 .typed > span {
   animation: type 0.4s steps(28) calc(0.7s + var(--n) * 0.28s) backwards;
 }
+/* Both ends are needed: a clip cannot blend into `none`, so the line would just pop in */
 @keyframes type {
   from {
     clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 
