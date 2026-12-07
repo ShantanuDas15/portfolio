@@ -1,0 +1,45 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# tool output
+.wrangler/
+.lighthouseci/
+playwright-report/
+test-results/
+
+# local editor and assistant files
+.vscode/
+AGENTS.md
+CLAUDE.md
+graphify-out/
+
+# secrets and credentials
+.env.*
+!.env.example
+.dev.vars*
+*.pem
+*.key
+serviceAccount*.json
+.git-credentials
