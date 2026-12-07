@@ -31,7 +31,7 @@ export const skills = [
   { group: 'Data and databases', items: ['PostgreSQL', 'Redis', 'SQL', 'Alembic'] },
   {
     group: 'DevOps and tools',
-    items: ['Docker', 'GitHub Actions', 'CI/CD', 'pytest', 'Prometheus', 'Railway'],
+    items: ['Docker', 'Prometheus', 'CI/CD', 'pytest', 'GitHub Actions'],
   },
   { group: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS'] },
 ];
