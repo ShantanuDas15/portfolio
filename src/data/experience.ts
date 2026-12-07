@@ -16,8 +16,11 @@ export const timeline = [
     title: 'Associate Software Engineer Trainee (Internship)',
     place: 'Sysfore Technologies, Bangalore',
     points: [
-      'Built a partner lead and MDF request portal backend solo: 54 endpoints, 4 roles',
-      'Entra ID JWT validation, per-partner row isolation, 15-table PostgreSQL schema',
+      'Partner lead and MDF request portal backend, built solo as the evaluation project for full-time conversion',
+      'REST API with 54 endpoints and 4 roles, using FastAPI and async SQLAlchemy on PostgreSQL',
+      'Two-stage approval workflow with optimistic locking and Idempotency-Key against duplicates',
+      'Secure access control: Entra ID JWT validation, database-held roles and per-partner row isolation',
+      'Normalized 15-table PostgreSQL schema with constraints, Alembic migrations and triggers',
     ],
   },
   {
